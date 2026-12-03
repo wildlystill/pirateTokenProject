@@ -75,9 +75,9 @@ crashlytics-build.properties
 /[Aa]ssets/[Ss]treamingAssets/aa/*
 
 #Base Unity Files
-/Library/
-/Logs/
-/Packages/
-/Temp/
+**/Library/
+**/Logs/
+**/Packages/
+**/Temp/
 **/UserSettings/
 
