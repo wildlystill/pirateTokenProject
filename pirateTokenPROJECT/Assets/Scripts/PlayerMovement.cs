@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 
 
@@ -5,6 +6,8 @@ public class PlayerMovement : MonoBehaviour
 {
 
     public float moveSpeed = 5f;
+    private int enemyCounter = 0;
+    public TMP_Text scoreText;
     // private float movement;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -25,7 +28,7 @@ public class PlayerMovement : MonoBehaviour
     }
 
        private void OnTriggerEnter(Collider other) //SPEED INCREASE WHEN "PIRATE TOKEN" TOUCHED
-    {
+         {
         if (other.CompareTag("Sphere"))
         {
             moveSpeed += 2;
@@ -34,6 +37,16 @@ public class PlayerMovement : MonoBehaviour
 
             Debug.Log("Speed increased by 2");
         }
+
+        if (other.CompareTag("Enemy"))
+        {
+            other.gameObject.SetActive(false);
+            Debug.Log("Score: " + enemyCounter);
+            enemyCounter += 1;
+            scoreText.text = "Score: " + enemyCounter;
+            // this.gameObject.GetComponent<SpriteRenderer>().sprite = baseEnemy;
+        }
+         
     
 
 // I DON'T THINK WERE JUMPING OR ADDING SPRINT BUTTON??
